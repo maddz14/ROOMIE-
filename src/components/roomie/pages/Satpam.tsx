@@ -62,6 +62,8 @@ export function Satpam() {
     try {
       const d = await api<{ bookings: Booking[] }>("/api/satpam/hari-ini");
       setList(d.bookings);
+    } catch (e: any) {
+      toast.error(e.message || "Gagal memuat jadwal hari ini.");
     } finally {
       setLoading(false);
     }

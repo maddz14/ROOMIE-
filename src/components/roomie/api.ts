@@ -55,6 +55,14 @@ export async function api<T = any>(
     }
   }
   if (!res.ok) {
+    if (
+      typeof window !== "undefined" &&
+      (res.status === 401 || res.status === 403) &&
+      !path.startsWith("/api/auth/") &&
+      !path.startsWith("/api/saya")
+    ) {
+      window.dispatchEvent(new CustomEvent("roomie:auth-sync"));
+    }
     const err = (data?.error ?? { code: "KESALAHAN_SERVER", message: "Terjadi kesalahan." }) as ApiError;
     throw new ApiException(err, res.status);
   }

@@ -31,6 +31,8 @@ export function Notifikasi() {
       );
       setList(d.notifikasi);
       setUnread(d.unread);
+    } catch (e: any) {
+      toast.error(e.message || "Gagal memuat notifikasi.");
     } finally {
       setLoading(false);
     }

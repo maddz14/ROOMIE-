@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { navigate } from "../router";
 import { api } from "../api";
+import { toast } from "sonner";
 import { useMeta } from "../meta";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,8 @@ export function Ruang() {
       try {
         const d = await api<{ ruang: Ruang[] }>("/api/ruang");
         setAll(d.ruang);
+      } catch (e: any) {
+        toast.error(e.message || "Gagal memuat katalog ruang.");
       } finally {
         setLoading(false);
       }

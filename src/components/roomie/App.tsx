@@ -163,6 +163,18 @@ export function App() {
     if (!fetched) fetchUser();
   }, [fetchUser, fetched]);
 
+  useEffect(() => {
+    const sync = () => {
+      fetchUser();
+    };
+    window.addEventListener("roomie:auth-sync", sync);
+    window.addEventListener("focus", sync);
+    return () => {
+      window.removeEventListener("roomie:auth-sync", sync);
+      window.removeEventListener("focus", sync);
+    };
+  }, [fetchUser]);
+
   let content: React.ReactNode;
   if (!fetched) {
     content = (

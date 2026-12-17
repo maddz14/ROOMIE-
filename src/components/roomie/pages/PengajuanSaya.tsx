@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { navigate, useRoute } from "../router";
 import { api } from "../api";
+import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Loading, EmptyState, PageHeader, StatusBadge, formatTanggalPendek } from "../ui-bits";
@@ -31,6 +32,8 @@ export function PengajuanSaya() {
       try {
         const d = await api<{ bookings: Booking[] }>("/api/booking?status=semua");
         setAll(d.bookings);
+      } catch (e: any) {
+        toast.error(e.message || "Gagal memuat daftar pengajuan.");
       } finally {
         setLoading(false);
       }

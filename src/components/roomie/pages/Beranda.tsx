@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../auth";
 import { navigate } from "../router";
 import { api } from "../api";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -89,6 +90,8 @@ export function Beranda() {
           setRingkasan(r.ringkasan);
           setPerRuang(r.perRuang.slice(0, 5));
         }
+      } catch (e: any) {
+        toast.error(e.message || "Gagal memuat data beranda.");
       } finally {
         setLoading(false);
       }

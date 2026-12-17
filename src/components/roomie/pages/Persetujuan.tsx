@@ -59,6 +59,8 @@ export function Persetujuan() {
         const b = d.bookings.find((x) => String(x.id) === did);
         if (b) setDetail(b);
       }
+    } catch (e: any) {
+      toast.error(e.message || "Gagal memuat antrean persetujuan.");
     } finally {
       setLoading(false);
     }

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { navigate } from "../router";
 import { useRoute } from "../router";
 import { api } from "../api";
+import { toast } from "sonner";
 import { useAuth } from "../auth";
 import { useMeta } from "../meta";
 import {
@@ -106,6 +107,8 @@ export function Kalender() {
           `/api/kalender?ruang=${ruangId}&dari=${monday}&sampai=${sunday}`,
         );
         setData(d);
+      } catch (e: any) {
+        toast.error(e.message || "Gagal memuat jadwal kalender.");
       } finally {
         setLoading(false);
       }

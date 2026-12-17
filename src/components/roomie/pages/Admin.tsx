@@ -111,6 +111,8 @@ function RuangTab() {
     try {
       const d = await api<{ ruang: Ruang[] }>("/api/admin/ruang");
       setList(d.ruang);
+    } catch (e: any) {
+      toast.error(e.message || "Gagal memuat data.");
     } finally {
       setLoading(false);
     }
@@ -353,6 +355,8 @@ function FasilitasTab() {
     try {
       const d = await api<{ fasilitas: Fasilitas[] }>("/api/admin/fasilitas");
       setList(d.fasilitas);
+    } catch (e: any) {
+      toast.error(e.message || "Gagal memuat data.");
     } finally {
       setLoading(false);
     }
@@ -479,6 +483,8 @@ function PenggunaTab() {
     try {
       const d = await api<{ pengguna: Pengguna[] }>(`/api/admin/pengguna?q=${encodeURIComponent(q)}`);
       setList(d.pengguna);
+    } catch (e: any) {
+      toast.error(e.message || "Gagal memuat data.");
     } finally {
       setLoading(false);
     }
@@ -644,6 +650,8 @@ function LiburTab() {
     try {
       const d = await api<{ libur: Libur[] }>("/api/admin/libur");
       setList(d.libur);
+    } catch (e: any) {
+      toast.error(e.message || "Gagal memuat data.");
     } finally {
       setLoading(false);
     }
@@ -819,6 +827,8 @@ function AuditTab() {
     try {
       const d = await api<{ audit: any[] }>(`/api/admin/audit?aksi=${encodeURIComponent(aksi)}`);
       setList(d.audit);
+    } catch (e: any) {
+      toast.error(e.message || "Gagal memuat data.");
     } finally {
       setLoading(false);
     }

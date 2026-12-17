@@ -69,6 +69,8 @@ export function Laporan() {
       setPerRuang(r.perRuang);
       setPerBulan(r.perBulan);
       setRows(d.data);
+    } catch (e: any) {
+      toast.error(e.message || "Gagal memuat laporan.");
     } finally {
       setLoading(false);
     }
