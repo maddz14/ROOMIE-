@@ -245,3 +245,49 @@ DO $$ BEGIN
         ALTER TABLE "AuditLog" ADD CONSTRAINT "AuditLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;
     END IF;
 END $$;
+
+-- 4. Database Triggers (BR-02 Anti Double-Booking & Audit Status)
+CREATE OR REPLACE FUNCTION roomie_prevent_booking_overlap()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW."status" IN ('menunggu_kemahasiswaan', 'menunggu_ga', 'disetujui', 'berlangsung') THEN
+        IF EXISTS (
+            SELECT 1 FROM "Booking" b
+            WHERE b."id" <> COALESCE(NEW."id", -1)
+              AND b."resourceId" = NEW."resourceId"
+              AND b."tanggal" = NEW."tanggal"
+              AND b."status" IN ('menunggu_kemahasiswaan', 'menunggu_ga', 'disetujui', 'berlangsung')
+              AND NEW."jamMulai" < b."jamSelesai"
+              AND NEW."jamSelesai" > b."jamMulai"
+        ) THEN
+            RAISE EXCEPTION 'BENTROK_JADWAL';
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_booking_prevent_overlap ON "Booking";
+CREATE TRIGGER trg_booking_prevent_overlap
+BEFORE INSERT OR UPDATE OF "resourceId", "tanggal", "jamMulai", "jamSelesai", "status"
+ON "Booking"
+FOR EACH ROW
+EXECUTE FUNCTION roomie_prevent_booking_overlap();
+
+CREATE OR REPLACE FUNCTION roomie_audit_booking_status()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW."status" IS DISTINCT FROM OLD."status" THEN
+        INSERT INTO "AuditLog" ("aksi", "tabel", "recordId", "detail", "createdAt")
+        VALUES ('ubah_status', 'bookings', NEW."id", OLD."status" || ' -> ' || NEW."status", CURRENT_TIMESTAMP);
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_booking_audit_status ON "Booking";
+CREATE TRIGGER trg_booking_audit_status
+AFTER UPDATE OF "status"
+ON "Booking"
+FOR EACH ROW
+EXECUTE FUNCTION roomie_audit_booking_status();

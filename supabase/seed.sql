@@ -90,3 +90,45 @@ INSERT INTO "User" ("id", "roleId", "unitId", "nama", "nimNip", "email", "noHp",
 ON CONFLICT ("id") DO NOTHING;
 
 SELECT setval(pg_get_serial_sequence('"User"', 'id'), COALESCE(max("id"), 1)) FROM "User";
+
+-- 9. Sample Demo Bookings (hanya dijalankan jika tabel Booking masih kosong)
+DO $$
+DECLARE
+    tgl_hari_ini TEXT := to_char((CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Jakarta')::date, 'YYYY-MM-DD');
+    tgl_plus3    TEXT := to_char(((CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Jakarta')::date + 3), 'YYYY-MM-DD');
+    tgl_plus5    TEXT := to_char(((CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Jakarta')::date + 5), 'YYYY-MM-DD');
+    tgl_plus7    TEXT := to_char(((CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Jakarta')::date + 7), 'YYYY-MM-DD');
+    tgl_kemarin  TEXT := to_char(((CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Jakarta')::date - 1), 'YYYY-MM-DD');
+    tahun_now    TEXT := to_char((CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Jakarta')::date, 'YYYY');
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM "Booking") THEN
+        INSERT INTO "Booking" ("id", "kodeBooking", "pemohonId", "resourceId", "judulKegiatan", "jenisKegiatan", "jumlahPeserta", "penanggungJawab", "tanggal", "jamMulai", "jamSelesai", "sifatPenggunaan", "diLuarJamKerja", "status", "ketentuanDisetujuiAt") VALUES
+        (1, 'CWE-FORM-' || tahun_now || '-00001', 1, 1, 'Rapat DPM Bulanan', 'rapat_internal', 12, 'Rani Putri', tgl_plus5, '13:00', '15:00', 'sekali_pakai', 0, 'menunggu_kemahasiswaan', CURRENT_TIMESTAMP),
+        (2, 'CWE-FORM-' || tahun_now || '-00002', 1, 4, 'Seminar Pengembangan Diri', 'seminar_workshop', 150, 'Rani Putri', tgl_plus7, '09:00', '12:00', 'sekali_pakai', 0, 'menunggu_ga', CURRENT_TIMESTAMP),
+        (3, 'CWE-FORM-' || tahun_now || '-00003', 1, 5, 'Latihan UKM Tari', 'kegiatan_kemahasiswaan', 30, 'Rani Putri', tgl_plus3, '15:00', '17:00', 'sekali_pakai', 0, 'disetujui', CURRENT_TIMESTAMP),
+        (4, 'CWE-FORM-' || tahun_now || '-00004', 1, 3, 'Rapat Panitia Dies Natalis', 'rapat_internal', 10, 'Rani Putri', tgl_hari_ini, '10:00', '12:00', 'sekali_pakai', 0, 'disetujui', CURRENT_TIMESTAMP),
+        (5, 'CWE-FORM-' || tahun_now || '-00005', 1, 2, 'Kelas Pengganti Basis Data', 'perkuliahan', 35, 'Rani Putri', tgl_kemarin, '09:00', '11:00', 'sekali_pakai', 0, 'selesai', CURRENT_TIMESTAMP);
+
+        PERFORM setval(pg_get_serial_sequence('"Booking"', 'id'), 5);
+
+        INSERT INTO "BookingApproval" ("bookingId", "tahap", "approverId", "keputusan", "decidedAt") VALUES
+        (1, 1, NULL, 'menunggu', NULL),
+        (1, 2, NULL, 'menunggu', NULL),
+        (2, 1, 2, 'disetujui', CURRENT_TIMESTAMP),
+        (2, 2, NULL, 'menunggu', NULL),
+        (3, 1, 2, 'disetujui', CURRENT_TIMESTAMP),
+        (3, 2, 3, 'disetujui', CURRENT_TIMESTAMP),
+        (4, 1, 2, 'disetujui', CURRENT_TIMESTAMP),
+        (4, 2, 3, 'disetujui', CURRENT_TIMESTAMP),
+        (5, 1, 2, 'disetujui', CURRENT_TIMESTAMP),
+        (5, 2, 3, 'disetujui', CURRENT_TIMESTAMP);
+
+        INSERT INTO "UsageLog" ("bookingId", "petugasId", "checkInAt", "checkOutAt", "kondisi", "kunciDikembalikan", "perangkatDimatikan", "catatanPetugas") VALUES
+        (5, 4, CURRENT_TIMESTAMP - INTERVAL '26 hours', CURRENT_TIMESTAMP - INTERVAL '24 hours', 'baik', 1, 1, 'Ruang bersih dan tertib.');
+
+        INSERT INTO "Notification" ("userId", "bookingId", "judul", "pesan", "isRead") VALUES
+        (2, 1, 'Pengajuan baru', 'Rapat DPM Bulanan menunggu verifikasi Kemahasiswaan.', 0),
+        (3, 2, 'Menunggu persetujuan Anda', 'Seminar Pengembangan Diri diteruskan ke GA.', 0),
+        (1, 4, 'Pengajuan disetujui', 'Rapat Panitia Dies Natalis disetujui. Tunjukkan QR kepada Satpam.', 0);
+    END IF;
+END $$;
