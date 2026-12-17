@@ -62,22 +62,25 @@ export function PengajuanSaya() {
         title="Pengajuan Saya"
         description="Lacak semua peminjaman yang Anda ajukan."
         action={
-          <Button onClick={() => navigate("/ruang")}>
+          <Button
+            onClick={() => navigate("/ajukan")}
+            className="h-11 px-5 rounded-full bg-[#081B33] hover:bg-[#0F3460] text-white cursor-pointer"
+          >
             <Plus className="h-4 w-4 mr-1.5" /> Ajukan
           </Button>
         }
       />
 
-      <div className="space-y-3 mb-4">
+      <div className="space-y-3 mb-5">
         <div className="flex gap-2 overflow-x-auto roomie-scroll pb-1">
           {TABS.map((t) => (
             <button
               key={t.value}
               onClick={() => setTab(t.value)}
-              className={`px-3 h-9 rounded-full text-sm font-medium whitespace-nowrap border transition-colors ${
+              className={`px-4 h-10 rounded-full text-sm font-medium whitespace-nowrap border transition-all cursor-pointer ${
                 tab === t.value
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card text-foreground/80 border-border hover:border-primary"
+                  ? "bg-[#081B33] text-white border-[#081B33] shadow-xs"
+                  : "bg-card text-foreground/80 border-border hover:border-[#0E6BA8]"
               }`}
             >
               {t.label}
@@ -85,12 +88,12 @@ export function PengajuanSaya() {
           ))}
         </div>
         <div className="relative max-w-sm">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Cari kode atau judul..."
-            className="pl-9"
+            className="pl-10 h-11 rounded-full bg-card"
           />
         </div>
       </div>
@@ -99,11 +102,16 @@ export function PengajuanSaya() {
         <Loading />
       ) : filtered.length === 0 ? (
         <EmptyState
-          icon={<ClipboardList className="h-8 w-8" />}
+          mascot="search"
           title="Belum ada pengajuan"
-          description="Ajukan peminjaman ruang untuk melihatnya di sini."
+          description="Ajukan peminjaman ruang untuk melihat dan melacaknya di sini."
           action={
-            <Button onClick={() => navigate("/ruang")}>Pilih Ruang</Button>
+            <Button
+              onClick={() => navigate("/ruang")}
+              className="rounded-full bg-[#081B33] hover:bg-[#0F3460] text-white h-11 px-6 cursor-pointer"
+            >
+              Pilih Ruang
+            </Button>
           }
         />
       ) : (
@@ -112,7 +120,7 @@ export function PengajuanSaya() {
             <li
               key={b.id}
               onClick={() => navigate(`/pengajuan/${b.id}`)}
-              className="bg-card border border-border rounded-xl p-4 hover:shadow-md hover:border-primary/40 transition-all cursor-pointer"
+              className="roomie-card p-4 sm:p-5 hover:shadow-md hover:border-[#0E6BA8]/40 transition-all cursor-pointer"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

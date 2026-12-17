@@ -145,28 +145,33 @@ export function Satpam() {
       />
 
       {/* Pencarian */}
-      <div className="bg-card border border-border rounded-xl p-4 mb-5">
+      <div className="roomie-spotlight p-4 sm:p-5 mb-5">
         <form onSubmit={cari} className="flex gap-2">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               value={kode}
               onChange={(e) => setKode(e.target.value)}
-              placeholder="Ketik kode booking (mis. CWE-FORM-2026-00001) lalu Enter"
-              className="pl-9"
+              placeholder="Ketik kode booking (mis. CWE-FORM-2026-00001)"
+              className="pl-10 h-11 rounded-full bg-white"
             />
           </div>
-          <Button type="submit">Cari</Button>
+          <Button
+            type="submit"
+            className="h-11 px-5 rounded-full bg-[#081B33] hover:bg-[#0F3460] text-white cursor-pointer"
+          >
+            Cari
+          </Button>
         </form>
         {!hasScanner ? (
-          <p className="text-xs text-muted-foreground mt-2">
+          <p className="text-xs text-muted-foreground mt-2.5">
             Ketik kode booking untuk mencari. Pemindai QR tidak tersedia di
             peramban ini.
           </p>
         ) : (
           <Button
             variant="outline"
-            className="mt-2 w-full"
+            className="mt-2.5 w-full h-11 rounded-full bg-white cursor-pointer"
             onClick={() => toast.info("Pemindai QR segera hadir. Untuk sementara, ketik kode booking.")}
           >
             <QrCode className="h-4 w-4 mr-1.5" /> Pindai QR
@@ -174,24 +179,28 @@ export function Satpam() {
         )}
       </div>
 
-      <p className="text-sm text-muted-foreground mb-2">
-        {formatTanggalPanjang(new Date().toISOString().slice(0, 10))}
+      <p className="text-sm font-medium text-muted-foreground mb-3">
+        {formatTanggalPanjang(
+          new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(
+            new Date(),
+          ),
+        )}
       </p>
 
       {loading ? (
         <Loading />
       ) : list.length === 0 ? (
         <EmptyState
-          icon={<ShieldCheck className="h-8 w-8" />}
+          mascot="search"
           title="Tidak ada jadwal hari ini"
-          description="Semua ruang bebas atau belum ada yang disetujui untuk hari ini."
+          description="Semua ruang bebas atau belum ada peminjaman yang disetujui untuk hari ini."
         />
       ) : (
         <ul className="space-y-3">
           {list.map((b) => (
             <li
               key={b.id}
-              className="bg-card border border-border rounded-xl p-4"
+              className="roomie-card p-4 sm:p-5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -220,16 +229,15 @@ export function Satpam() {
                   <StatusBadge status={b.status} />
                   {b.status === "disetujui" ? (
                     <Button
-                      size="sm"
+                      className="h-11 px-4 rounded-full bg-[#081B33] hover:bg-[#0F3460] text-white cursor-pointer"
                       onClick={() => doCheckIn(b.id)}
                       disabled={busy}
                     >
-                      <LogIn className="h-4 w-4 mr-1" /> Check-in
+                      <LogIn className="h-4 w-4 mr-1.5" /> Check-in
                     </Button>
                   ) : b.status === "berlangsung" ? (
                     <Button
-                      size="sm"
-                      variant="default"
+                      className="h-11 px-4 rounded-full bg-[#0E6BA8] hover:bg-[#0B4F8A] text-white cursor-pointer"
                       onClick={() => {
                         setCheckout(b);
                         setKondisi("baik");
@@ -239,7 +247,7 @@ export function Satpam() {
                         setCatatanPetugas("");
                       }}
                     >
-                      <LogOut className="h-4 w-4 mr-1" /> Check-out
+                      <LogOut className="h-4 w-4 mr-1.5" /> Check-out
                     </Button>
                   ) : null}
                 </div>

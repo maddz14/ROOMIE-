@@ -28,7 +28,7 @@ import {
   Check,
   Building2,
 } from "lucide-react";
-import { Loading, PageHeader, FieldError, InfoNote, formatTanggalPendek } from "../ui-bits";
+import { Loading, PageHeader, FieldError, InfoNote, Mascot, formatTanggalPendek } from "../ui-bits";
 
 type Ruang = any;
 type Ketersediaan = {
@@ -200,41 +200,48 @@ export function Ajukan() {
 
   if (sukses) {
     return (
-      <div className="max-w-md mx-auto text-center py-10">
-        <div className="grid place-items-center h-16 w-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto mb-4">
-          <CheckCircle2 className="h-9 w-9" />
-        </div>
-        <h1 className="text-2xl font-bold">Pengajuan Terkirim</h1>
-        <p className="text-muted-foreground mt-1">
-          Pengajuan Anda diteruskan ke Kemahasiswaan untuk diverifikasi.
-        </p>
-        <div className="my-6 p-4 rounded-xl border border-border bg-card">
-          <p className="text-xs text-muted-foreground">Kode Booking</p>
-          <p className="text-2xl font-mono font-bold text-primary break-all">
-            {sukses.kode}
+      <div className="max-w-md mx-auto text-center py-6">
+        <div className="roomie-spotlight p-6 sm:p-8 flex flex-col items-center">
+          <Mascot pose="success" size="xl" className="mb-3" />
+          <h1 className="text-2xl font-bold text-foreground">Pengajuan Terkirim!</h1>
+          <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
+            Pengajuan Anda telah diteruskan ke Kemahasiswaan untuk diverifikasi.
           </p>
-        </div>
-        <div className="flex gap-2 justify-center">
-          <Button variant="outline" onClick={() => navigate(`/pengajuan/${sukses.id}`)}>
-            Lihat Status
-          </Button>
-          <Button onClick={() => {
-            setSukses(null);
-            setStep(1);
-            setRuang(null);
-            setTanggal("");
-            setJamMulai("");
-            setJamSelesai("");
-            setJudul("");
-            setJenis("");
-            setPeserta("");
-            setCatatan("");
-            setSetuju(false);
-            setDokumen(null);
-            navigate("/ruang");
-          }}>
-            Ajukan Lagi
-          </Button>
+          <div className="w-full my-5 p-4 rounded-2xl border border-[#DCE7F5] bg-white shadow-2xs">
+            <p className="text-xs font-medium text-muted-foreground">Kode Booking</p>
+            <p className="text-2xl font-mono font-bold text-[#0E6BA8] break-all mt-0.5">
+              {sukses.kode}
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-2.5 w-full">
+            <Button
+              variant="outline"
+              className="flex-1 h-11 rounded-full bg-white cursor-pointer"
+              onClick={() => navigate(`/pengajuan/${sukses.id}`)}
+            >
+              Lihat Status
+            </Button>
+            <Button
+              className="flex-1 h-11 rounded-full bg-[#081B33] hover:bg-[#0F3460] text-white cursor-pointer"
+              onClick={() => {
+                setSukses(null);
+                setStep(1);
+                setRuang(null);
+                setTanggal("");
+                setJamMulai("");
+                setJamSelesai("");
+                setJudul("");
+                setJenis("");
+                setPeserta("");
+                setCatatan("");
+                setSetuju(false);
+                setDokumen(null);
+                navigate("/ruang");
+              }}
+            >
+              Ajukan Lagi
+            </Button>
+          </div>
         </div>
       </div>
     );

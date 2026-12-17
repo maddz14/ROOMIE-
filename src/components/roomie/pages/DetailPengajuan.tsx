@@ -18,7 +18,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Textarea } from "@/components/ui/textarea";
-import { Loading, PageHeader, StatusBadge, EmptyState, formatTanggalPendek, formatWaktu } from "../ui-bits";
+import { Loading, PageHeader, StatusBadge, EmptyState, Mascot, formatTanggalPendek, formatWaktu } from "../ui-bits";
 import {
   Building2,
   Users,
@@ -184,8 +184,8 @@ export function DetailPengajuan({ id }: { id: string }) {
 
       {/* QR + kode */}
       {showQR && (
-        <div className="bg-card border border-border rounded-xl p-5 mb-5 flex flex-col sm:flex-row items-center gap-4">
-          <div className="bg-white p-2 rounded-lg border border-border">
+        <div className="roomie-spotlight p-5 mb-5 flex flex-col sm:flex-row items-center gap-4">
+          <div className="bg-white p-2.5 rounded-2xl border border-[#DCE7F5] shadow-2xs shrink-0">
             <img
               src={`/api/booking/${b.id}/qr`}
               alt="QR Code"
@@ -193,12 +193,18 @@ export function DetailPengajuan({ id }: { id: string }) {
               height={120}
             />
           </div>
-          <div className="text-center sm:text-left">
-            <p className="text-sm text-muted-foreground">Tunjukkan kepada Satpam</p>
-            <p className="font-mono font-bold text-lg text-primary break-all">
+          <div className="text-center sm:text-left flex-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0E6BA8]">
+              Siap Digunakan
+            </p>
+            <p className="text-sm text-muted-foreground mt-0.5">
+              Tunjukkan QR Code ini kepada Satpam saat check-in ruang.
+            </p>
+            <p className="font-mono font-bold text-xl text-[#081B33] break-all mt-1">
               {b.kodeBooking}
             </p>
           </div>
+          <Mascot pose="success" size="md" className="hidden sm:block shrink-0" />
         </div>
       )}
 

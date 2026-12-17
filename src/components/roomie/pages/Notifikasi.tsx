@@ -78,12 +78,12 @@ export function Notifikasi() {
         <Loading />
       ) : list.length === 0 ? (
         <EmptyState
-          icon={<Bell className="h-8 w-8" />}
+          mascot="welcome"
           title="Tidak ada notifikasi"
-          description="Pemberitahuan tentang pengajuan Anda akan muncul di sini."
+          description="Pemberitahuan tentang status pengajuan Anda akan muncul di sini."
         />
       ) : (
-        <ul className="bg-card border border-border rounded-xl divide-y divide-border overflow-hidden">
+        <ul className="roomie-card divide-y divide-border overflow-hidden">
           {list.map((n) => (
             <li
               key={n.id}

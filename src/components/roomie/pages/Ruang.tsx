@@ -65,12 +65,12 @@ export function Ruang() {
 
       <div className="space-y-3 mb-5">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Cari nama, kode, atau gedung..."
-            className="pl-9"
+            className="pl-10 h-11 rounded-full bg-card"
           />
         </div>
         <div className="flex gap-2 overflow-x-auto roomie-scroll pb-1">
@@ -78,10 +78,10 @@ export function Ruang() {
             <button
               key={c.value}
               onClick={() => setTipe(c.value)}
-              className={`px-3 h-9 rounded-full text-sm font-medium whitespace-nowrap border transition-colors ${
+              className={`px-4 h-10 rounded-full text-sm font-medium whitespace-nowrap border transition-all cursor-pointer ${
                 tipe === c.value
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card text-foreground/80 border-border hover:border-primary"
+                  ? "bg-[#081B33] text-white border-[#081B33] shadow-xs"
+                  : "bg-card text-foreground/80 border-border hover:border-[#0E6BA8]"
               }`}
             >
               {c.label}
@@ -94,16 +94,16 @@ export function Ruang() {
         <Loading />
       ) : filtered.length === 0 ? (
         <EmptyState
-          icon={<Building2 className="h-8 w-8" />}
+          mascot="search"
           title="Tidak ada ruang yang cocok"
-          description="Coba ubah pencarian atau filter jenis ruang."
+          description="Coba ubah kata kunci pencarian atau pilih filter jenis ruang lainnya."
         />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((r) => (
             <div
               key={r.id}
-              className="bg-card border border-border rounded-xl p-4 flex flex-col hover:shadow-md transition-shadow"
+              className="roomie-card p-5 flex flex-col hover:border-[#0E6BA8]/40 hover:shadow-md transition-all"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -147,10 +147,10 @@ export function Ruang() {
                   )}
                 </div>
               )}
-              <div className="mt-4 pt-3 border-t border-border flex gap-2">
+              <div className="mt-auto pt-4 border-t border-border/70 flex gap-2">
                 <Button
                   variant="outline"
-                  className="flex-1"
+                  className="flex-1 h-10 rounded-full cursor-pointer"
                   onClick={() =>
                     navigate(`/kalender?ruang=${r.id}`)
                   }
@@ -158,7 +158,7 @@ export function Ruang() {
                   <CalendarDays className="h-4 w-4 mr-1.5" /> Jadwal
                 </Button>
                 <Button
-                  className="flex-1"
+                  className="flex-1 h-10 rounded-full bg-[#081B33] hover:bg-[#0F3460] text-white cursor-pointer"
                   onClick={() =>
                     navigate(`/ajukan?ruang=${r.id}`)
                   }

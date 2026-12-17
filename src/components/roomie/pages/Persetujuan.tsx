@@ -112,7 +112,7 @@ export function Persetujuan() {
         }
       />
 
-      <div className="inline-flex p-1 bg-muted rounded-xl mb-5">
+      <div className="inline-flex p-1 bg-muted rounded-full mb-5">
         {[
           { v: "menunggu", l: "Menunggu" },
           { v: "riwayat", l: "Riwayat Saya" },
@@ -120,10 +120,10 @@ export function Persetujuan() {
           <button
             key={t.v}
             onClick={() => setTab(t.v as any)}
-            className={`h-9 px-4 rounded-lg text-sm font-medium transition-colors ${
+            className={`h-10 px-5 rounded-full text-sm font-semibold transition-all cursor-pointer ${
               tab === t.v
-                ? "bg-card text-foreground shadow-sm"
-                : "text-muted-foreground"
+                ? "bg-[#081B33] text-white shadow-xs"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {t.l}
@@ -135,10 +135,10 @@ export function Persetujuan() {
         <Loading />
       ) : list.length === 0 ? (
         <EmptyState
-          icon={<ShieldCheck className="h-8 w-8" />}
+          mascot={tab === "menunggu" ? "success" : "search"}
           title={
             tab === "menunggu"
-              ? "Antrean kosong"
+              ? "Semua antrean selesai!"
               : "Belum ada riwayat keputusan"
           }
           description={
@@ -156,7 +156,7 @@ export function Persetujuan() {
                 setDetail(b);
                 setAlasan("");
               }}
-              className="bg-card border border-border rounded-xl p-4 hover:shadow-md hover:border-primary/40 transition-all cursor-pointer"
+              className="roomie-card p-4 sm:p-5 hover:shadow-md hover:border-[#0E6BA8]/40 transition-all cursor-pointer"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

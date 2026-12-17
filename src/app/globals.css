@@ -8,6 +8,8 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -44,62 +46,62 @@
 }
 
 :root {
-  /* ROOMIE palette (PRD Bagian 9.2) */
-  --radius: 0.625rem;
-  --background: #f4f7f9;
-  --foreground: #1f2d3a;
+  /* ROOMIE v2.0 Palette: Ocean Navy + Ice Slate + Sky Tint + Teal */
+  --radius: 0.875rem;
+  --background: #f3f7fc;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #1f2d3a;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #1f2d3a;
-  --primary: #0f4c5c;
+  --popover-foreground: #0f172a;
+  --primary: #081b33;
   --primary-foreground: #ffffff;
-  --secondary: #e6eef1;
-  --secondary-foreground: #0f4c5c;
-  --muted: #eef3f5;
-  --muted-foreground: #546e7a;
-  --accent: #e0f2f1;
-  --accent-foreground: #0f4c5c;
-  --destructive: #c62828;
+  --secondary: #e8f3ff;
+  --secondary-foreground: #0b4f8a;
+  --muted: #eaf0f7;
+  --muted-foreground: #475569;
+  --accent: #e0f5f2;
+  --accent-foreground: #0a5c54;
+  --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #cfd8dc;
-  --input: #cfd8dc;
-  --ring: #0f4c5c;
-  --chart-1: #0f4c5c;
-  --chart-2: #2e7d32;
-  --chart-3: #e65100;
-  --chart-4: #1565c0;
-  --chart-5: #6a1b9a;
+  --border: #dce7f5;
+  --input: #cbd8ea;
+  --ring: #0e6ba8;
+  --chart-1: #0e6ba8;
+  --chart-2: #00a896;
+  --chart-3: #f59e0b;
+  --chart-4: #081b33;
+  --chart-5: #0284c7;
   --sidebar: #ffffff;
-  --sidebar-foreground: #1f2d3a;
-  --sidebar-primary: #0f4c5c;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #081b33;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e0f2f1;
-  --sidebar-accent-foreground: #0f4c5c;
-  --sidebar-border: #cfd8dc;
-  --sidebar-ring: #0f4c5c;
+  --sidebar-accent: #e8f3ff;
+  --sidebar-accent-foreground: #0b4f8a;
+  --sidebar-border: #dce7f5;
+  --sidebar-ring: #0e6ba8;
 }
 
 .dark {
-  --background: #0b1f26;
-  --foreground: #e6eef1;
-  --card: #123038;
-  --card-foreground: #e6eef1;
-  --popover: #123038;
-  --popover-foreground: #e6eef1;
-  --primary: #2a8a9e;
+  --background: #071321;
+  --foreground: #e8f1fb;
+  --card: #0d1e33;
+  --card-foreground: #e8f1fb;
+  --popover: #0d1e33;
+  --popover-foreground: #e8f1fb;
+  --primary: #22b8cf;
   --primary-foreground: #04141a;
-  --secondary: #1a3a44;
-  --secondary-foreground: #e6eef1;
-  --muted: #14303a;
-  --muted-foreground: #9fb3ba;
-  --accent: #1a4651;
-  --accent-foreground: #e6eef1;
-  --destructive: #ef5350;
+  --secondary: #152b47;
+  --secondary-foreground: #bae6fd;
+  --muted: #13253b;
+  --muted-foreground: #94a3b8;
+  --accent: #133b42;
+  --accent-foreground: #99f6e4;
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #1f414a;
-  --input: #1f414a;
-  --ring: #2a8a9e;
+  --border: #1e3552;
+  --input: #1e3552;
+  --ring: #38bdf8;
 }
 
 @layer base {
@@ -109,9 +111,55 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "cv01", "ss01";
+    overflow-x: clip;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
   }
   ::selection {
-    background: color-mix(in oklab, var(--primary) 22%, transparent);
+    background: color-mix(in oklab, #0e6ba8 20%, transparent);
+  }
+}
+
+/* ROOMIE v2.0 signature surfaces */
+.roomie-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1.125rem;
+  box-shadow: 0 2px 12px -2px rgba(8, 27, 51, 0.04), 0 1px 3px rgba(8, 27, 51, 0.03);
+}
+
+.roomie-spotlight {
+  background: linear-gradient(180deg, #e7f2ff 0%, #f4f9ff 62%, #ffffff 100%);
+  border: 1px solid #d5e6fb;
+  border-radius: 1.375rem;
+  box-shadow: 0 8px 28px -8px rgba(14, 107, 168, 0.12);
+}
+
+.roomie-hero-gradient {
+  background: linear-gradient(135deg, #0b3c75 0%, #0e6ba8 55%, #00a896 100%);
+  color: #ffffff;
+  border-radius: 1.25rem;
+  box-shadow: 0 12px 28px -10px rgba(14, 107, 168, 0.35);
+}
+
+/* Gentle mascot animation (respects reduced-motion) */
+@keyframes romi-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.romi-float {
+  animation: romi-float 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .romi-float {
+    animation: none;
   }
 }
 
@@ -123,7 +171,7 @@
   font-weight: 600;
   font-size: 0.75rem;
   line-height: 1;
-  padding: 0.3rem 0.55rem;
+  padding: 0.35rem 0.65rem;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -134,47 +182,47 @@
 }
 .st-status-menunggu_kemahasiswaan,
 .st-status-menunggu_ga {
-  background: #fff3e0;
-  color: #e65100;
+  background: #fff4e5;
+  color: #b45309;
 }
 .st-status-menunggu_kemahasiswaan .dot,
 .st-status-menunggu_ga .dot {
-  background: #e65100;
+  background: #d97706;
 }
 .st-status-disetujui {
-  background: #e8f5e9;
-  color: #2e7d32;
+  background: #e6f7ed;
+  color: #15803d;
 }
 .st-status-disetujui .dot {
-  background: #2e7d32;
+  background: #16a34a;
 }
 .st-status-ditolak {
-  background: #ffebee;
-  color: #c62828;
+  background: #feeceb;
+  color: #b91c1c;
 }
 .st-status-ditolak .dot {
-  background: #c62828;
+  background: #dc2626;
 }
 .st-status-dibatalkan {
-  background: #eceff1;
-  color: #546e7a;
+  background: #eef2f6;
+  color: #475569;
 }
 .st-status-dibatalkan .dot {
-  background: #546e7a;
+  background: #64748b;
 }
 .st-status-berlangsung {
-  background: #e3f2fd;
-  color: #1565c0;
+  background: #e6f2ff;
+  color: #0b4f8a;
 }
 .st-status-berlangsung .dot {
-  background: #1565c0;
+  background: #0e6ba8;
 }
 .st-status-selesai {
-  background: #e0f2f1;
-  color: #00695c;
+  background: #e0f5f2;
+  color: #0f766e;
 }
 .st-status-selesai .dot {
-  background: #00695c;
+  background: #0d9488;
 }
 
 /* Stepper horizontal */
@@ -193,50 +241,51 @@
   min-width: 0;
 }
 .roomie-stepper .step .ring {
-  width: 2rem;
-  height: 2rem;
+  width: 2.15rem;
+  height: 2.15rem;
   border-radius: 999px;
   display: grid;
   place-items: center;
   font-size: 0.75rem;
   font-weight: 700;
-  background: #eceff1;
-  color: #546e7a;
+  background: #eaf0f7;
+  color: #475569;
   z-index: 1;
+  transition: transform 180ms ease, background-color 180ms ease;
 }
 .roomie-stepper .step .label {
-  margin-top: 0.4rem;
-  font-size: 0.7rem;
-  color: #546e7a;
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  color: #475569;
   font-weight: 500;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 .roomie-stepper .step::before {
   content: "";
   position: absolute;
-  top: 1rem;
+  top: 1.05rem;
   left: -50%;
   width: 100%;
   height: 2px;
-  background: #eceff1;
+  background: #dce7f5;
 }
 .roomie-stepper .step:first-child::before {
   display: none;
 }
 .roomie-stepper .step.done .ring {
-  background: #2e7d32;
+  background: #00a896;
   color: #fff;
 }
 .roomie-stepper .step.done::before {
-  background: #2e7d32;
+  background: #00a896;
 }
 .roomie-stepper .step.active .ring {
-  background: #e65100;
+  background: #081b33;
   color: #fff;
-  box-shadow: 0 0 0 4px #fff3e0;
+  box-shadow: 0 0 0 4px #dbeafe;
 }
 .roomie-stepper .step.rejected .ring {
-  background: #c62828;
+  background: #dc2626;
   color: #fff;
 }
 
@@ -248,11 +297,11 @@
 }
 .roomie-cal-hour {
   height: 48px;
-  border-top: 1px solid #eceff1;
+  border-top: 1px solid #e6eef8;
 }
 .roomie-cal-cell {
-  border-top: 1px solid #eceff1;
-  border-left: 1px solid #eceff1;
+  border-top: 1px solid #e6eef8;
+  border-left: 1px solid #e6eef8;
   position: relative;
   min-height: 48px;
 }
@@ -279,14 +328,14 @@
 /* Custom scrollbar untuk daftar panjang */
 .roomie-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #cfd8dc transparent;
+  scrollbar-color: #cbd8ea transparent;
 }
 .roomie-scroll::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 .roomie-scroll::-webkit-scrollbar-thumb {
-  background: #cfd8dc;
+  background: #cbd8ea;
   border-radius: 999px;
 }
 .roomie-scroll::-webkit-scrollbar-track {
@@ -297,5 +346,5 @@
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useAuth } from "./auth";
 import { MetaProvider } from "./meta";
 import { Nav } from "./nav";
+import { Assistant } from "./Assistant";
 import { useRoute, navigate } from "./router";
 import { Loading } from "./ui-bits";
 import { Masuk } from "./pages/Masuk";
@@ -31,21 +32,21 @@ const ROLE_HOME: Record<string, string> = {
 
 function Footer() {
   return (
-    <footer className="mt-auto border-t border-border bg-card mb-16 md:mb-0">
-      <div className="mx-auto max-w-6xl px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
-        <div className="flex items-center gap-2.5">
+    <footer className="no-print mt-auto border-t border-border bg-card/80 mb-16 md:mb-0">
+      <div className="mx-auto max-w-6xl px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted-foreground">
+        <div className="flex items-center gap-2">
           <img
             src="/logo.png"
             alt="ROOMIE Logo"
-            className="h-7 w-auto object-contain"
+            className="h-6 w-auto object-contain"
           />
           <span>
             <strong className="text-foreground/90 font-semibold">ROOMIE</strong> — Sistem
-            Manajemen Peminjaman Ruang & Lapangan Kampus
+            Peminjaman Ruang & Lapangan Kampus
           </span>
         </div>
         <span>
-          Politeknik Kelapa Sawit Citra Widya Edukasi · Kelompok 3 · 2026
+          Politeknik Kelapa Sawit Citra Widya Edukasi · Kelompok 3
         </span>
       </div>
     </footer>
@@ -178,14 +179,17 @@ export function App() {
     );
   } else {
     content = (
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col lg:flex-row bg-background">
         <Nav />
-        <main className="flex-1 w-full">
-          <div className="mx-auto max-w-6xl px-3 sm:px-4 py-5 pb-24 md:pb-8">
-            <RoutedPage />
-          </div>
-        </main>
-        <Footer />
+        <div className="flex-1 min-w-0 w-full flex flex-col min-h-screen">
+          <main className="flex-1 w-full min-w-0">
+            <div className="w-full min-w-0 mx-auto max-w-6xl px-3.5 sm:px-6 py-5 sm:py-7 pb-24 md:pb-8">
+              <RoutedPage />
+            </div>
+          </main>
+          <Footer />
+        </div>
+        <Assistant />
       </div>
     );
   }
