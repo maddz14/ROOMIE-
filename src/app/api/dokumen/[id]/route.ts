@@ -21,7 +21,11 @@ export const GET = withApi(async (ctx) => {
     role === "admin";
   if (!boleh) throw ERR.TIDAK_BERWENANG();
 
-  const filepath = path.join(process.cwd(), "data", "uploads", doc.path);
+  // shortcut: matches UPLOAD_DIR; move to Supabase Storage for persistent files on Vercel.
+  const uploadDir = process.env.VERCEL
+    ? path.join("/tmp", "roomie-uploads")
+    : path.join(process.cwd(), "data", "uploads");
+  const filepath = path.join(/*turbopackIgnore: true*/ uploadDir, doc.path);
   let buf: Buffer;
   try {
     buf = await readFile(filepath);

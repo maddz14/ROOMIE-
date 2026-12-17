@@ -5,7 +5,10 @@ import { randomBytes } from "crypto";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 
-const UPLOAD_DIR = path.join(process.cwd(), "data", "uploads");
+// shortcut: Vercel /tmp is ephemeral; move to Supabase Storage when persistent attachments are required.
+const UPLOAD_DIR = process.env.VERCEL
+  ? path.join("/tmp", "roomie-uploads")
+  : path.join(process.cwd(), "data", "uploads");
 const MAX_BYTES = 2 * 1024 * 1024;
 const ALLOWED = ["application/pdf", "image/jpeg", "image/png", "image/jpg"];
 
@@ -40,7 +43,7 @@ export const POST = withApi(
     await mkdir(UPLOAD_DIR, { recursive: true });
     const random = randomBytes(12).toString("hex");
     const filename = `${random}.${ext || "bin"}`;
-    const filepath = path.join(UPLOAD_DIR, filename);
+    const filepath = path.join(/*turbopackIgnore: true*/ UPLOAD_DIR, filename);
     const buf = Buffer.from(await file.arrayBuffer());
     await writeFile(filepath, buf);
 

@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
-    "build": "next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/",
-    "start": "NODE_ENV=production bun .next/standalone/server.js 2>&1 | tee server.log",
+    "postinstall": "node -e \"const cp=require('child_process'),u=process.env.DATABASE_URL||'';const s=u.startsWith('postgres')?'prisma/schema.postgresql.prisma':'prisma/schema.prisma';cp.execSync('npx prisma generate --schema='+s,{stdio:'inherit'});\"",
+    "build": "node -e \"const cp=require('child_process'),u=process.env.DATABASE_URL||'';const s=u.startsWith('postgres')?'prisma/schema.postgresql.prisma':'prisma/schema.prisma';cp.execSync('npx prisma generate --schema='+s,{stdio:'inherit'});\" && next build",
+    "start": "next start -p 3000",
     "lint": "eslint .",
     "db:push": "prisma db push --accept-data-loss",
     "db:generate": "prisma generate",
